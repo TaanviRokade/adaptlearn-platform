@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>{% block title %}Employee Dashboard{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='employee-dashboard.css') }}">
+
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Welcome, {{ employee_name }}!</h2>
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('courses_page') }}">Courses</a></li>
+            <li><a href="{{ url_for('quizzes_page') }}">Quizzes</a></li>
+            <li><a href="#">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        {% block content %}
+        <div class="employee-welcome-message">
+            <h1>Welcome to Your Dashboard</h1>
+        </div>
+
+        <div class="dashboard-sections">
+            <div class="section-box">
+                <div class="section-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="section-content">
+                    <h3>Courses</h3>
+                    <p>6</p>
+                </div>
+            </div>
+            <div class="section-box">
+                <div class="section-icon">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <div class="section-content">
+                    <h3>Quizzes</h3>
+                    <p>40</p>
+                </div>
+            </div>
+            <div class="section-box">
+                <div class="section-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="section-content">
+                    <h3>Students</h3>
+                    <p>60</p>
+                </div>
+            </div>
+        </div>
+
+
+            <h2 class="announcements-heading">Announcements</h2>
+            <div class="announcement-container">
+                <div class="announcement-box">
+                    <h3>Quiz Submission Deadline</h3>
+                    <p>Ensure all quizzes for the upcoming term are uploaded by <em>January 25th</em>.</p>
+                </div>
+                <div class="announcement-box">
+                    <h3>New Course Materials</h3>
+                    <p>The <em>Advanced Data Science</em> course content should be updated by <em>January 28th</em>.</p>
+                </div>
+                <div class="announcement-box">
+                    <h3>Student Feedback</h3>
+                    <p>Review the feedback from students for your courses. The feedback form submission deadline is <em>January 30th</em>.</p>
+                </div>
+                <div class="announcement-box">
+                    <h3>Faculty Meeting</h3>
+                    <p>A faculty meeting is scheduled for <em>January 29th</em> at 3:00 PM. Attendance is mandatory to discuss curriculum updates.</p>
+                </div>
+                <div class="announcement-box">
+                    <h3>Maintenance Notice</h3>
+                    <p>Platform maintenance will occur on <em>February 1st</em> from 2:00 AM to 4:00 AM. Ensure all critical updates are completed beforehand.</p>
+                </div>
+            </div>
+
+        
+        {% endblock %}  
+    </div>
+    
+    
+
+</body>
+</html>

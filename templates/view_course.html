@@ -1,0 +1,33 @@
+{% extends "employee-dashboard.html" %}
+
+{% block title %}Course-{{ course.name }}{% endblock %}
+
+{% block content %}
+<section class="view-course">
+    <div class="course-module-container">
+
+        <h1 class="course-module-heading">{{ course.name }}</h1>
+        <p>{{ course.description }}</p>
+
+        <div class="add-button">
+            <a href="{{ url_for('add_module', course_id=course.id) }}" class="add-link">+ Add Module</a>
+        </div>
+
+
+        {% for module in modules %}
+        <div class="course-module-box">
+            <a href="{{ url_for('view_module', course_id=course.id, module_id=module.id) }}">
+                <h5>{{ module.title }}</h5>
+                <p>{{ module.description }}</p>
+            </a>
+            {% if module.file_path %}
+            <a href="{{ module.file_path }}" download>Download Module File</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+
+
+    </div>
+</section>
+{% endblock %}

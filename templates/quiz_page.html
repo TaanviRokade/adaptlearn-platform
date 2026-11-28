@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ quiz.quiz_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='quiz_page.css') }}">
+</head>
+<body>
+
+    <div class="quiz-heading">
+        <h1 class="quiz-title">{{ quiz.quiz_name }}</h1>
+        <p>Quiz Date: {{ quiz.quiz_date }}</p>
+    </div>
+
+    <div class="quiz-container">
+        <div id="questions-container">
+            {% set counter = 1 %}
+            {% for question in questions %}
+            <div class="question-container">
+                <h2 class="question-text">{{ question.question_text }}</h2>
+
+                {% if question.question_type == "multipleChoice" %}
+                <div class="options">
+                    {% for option in question.options %}
+                    <div class="option-container">
+                        <input type="radio" id="option_{{ question.question_id }}_{{ option.option_id }}" 
+                               name="question_{{ question.question_id }}" 
+                               value="{{ option.option_id }}">
+                        <label for="option_{{ question.question_id }}_{{ option.option_id }}">{{ option.option_text }}</label>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% elif question.question_type == "trueFalse" %}
+                <div class="options">
+                    <div class="option-container">
+                        <input type="radio" id="true_{{ question.question_id }}" 
+                               name="question_{{ question.question_id }}" value="True">
+                        <label for="true_{{ question.question_id }}">True</label>
+                    </div>
+                    <div class="option-container">
+                        <input type="radio" id="false_{{ question.question_id }}" 
+                               name="question_{{ question.question_id }}" value="False">
+                        <label for="false_{{ question.question_id }}">False</label>
+                    </div>
+                </div>
+                {% elif question.question_type == "shortAnswer" %}
+                <input type="text" class="input-blank" id="text_{{ question.question_id }}" 
+                       name="question_{{ question.question_id }}">
+                {% endif %}
+            </div>
+            {% set counter = counter + 1 %}
+            {% endfor %}
+        </div>
+
+        <button class="submit-btn" onclick="submitQuiz()">Submit</button>
+    </div>
+
+    <script>
+        function submitQuiz() {
+            let quizId = window.location.pathname.split('/').filter(Boolean).pop(); // Handles trailing slashes
+            let userAnswers = [];
+
+            document.querySelectorAll(".question-container").forEach(question => {
+                let questionId = question.querySelector("[name^='question_']").name.replace("question_", "");
+                let selectedOption = question.querySelector("input[type='radio']:checked");
+                let textAnswer = question.querySelector("input[type='text']");
+
+                let answerValue = selectedOption ? selectedOption.value 
+                                : (textAnswer && textAnswer.value.trim() !== "" ? textAnswer.value.trim() : null);
+
+                if (answerValue !== null) {
+                    userAnswers.push({ question_id: questionId, answer: answerValue });
+                }
+            });
+
+            fetch(`/dashboard/quizzes/submit/${quizId}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ answers: userAnswers })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "success") {
+                    alert("Quiz submitted successfully!");
+                } else {
+                    alert("Error submitting quiz: " + data.message);
+                }
+            })
+            .catch(error => console.error("Error:", error));
+        }
+    </script>
+
+</body>
+</html>

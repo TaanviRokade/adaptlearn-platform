@@ -1,0 +1,20 @@
+{% extends "employee-dashboard.html" %}
+
+{% block title %}{{ module.title }} - {{ course.name }}{% endblock %}
+
+{% block content %}
+<section class="module-detail">
+    <div class="course-module-container">
+        <h2 class="course-module-heading">{{ course.name }}</h2>
+        <h3 class="course-module-heading">{{ module.title }}</h3>
+        <div class="course-module-box">
+            <p class="module-content">{{ module.content }}</p>
+        </div>
+        
+
+        {% if module.file_path %}
+        <a href="{{ module.file_path }}" download class="download-btn">Download Module File</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

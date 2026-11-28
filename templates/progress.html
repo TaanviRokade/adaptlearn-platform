@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f7fc;
+        }
+        .dashboard {
+            display: flex;
+            height: 100vh;
+        }
+        .sidebar {
+            width: 250px;
+            background: #1E1E2F;
+            color: white;
+            padding: 20px;
+        }
+        .sidebar h2 {
+            text-align: center;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar ul li {
+            padding: 15px;
+            margin: 5px 0;
+            cursor: pointer;
+            background: #2A2A3C;
+            border-radius: 5px;
+        }
+        .sidebar ul .active {
+            background: #4A90E2;
+        }
+        .content {
+            flex-grow: 1;
+            padding: 20px;
+        }
+        header h1 {
+            margin: 0;
+            color: #333;
+        }
+        .progress-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 70px;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 25%;
+           
+          
+
+        }
+        .progress-bar {
+            background: #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .progress {
+            height: 25px;
+            background: #4A90E2;
+            text-align: center;
+            line-height: 25px;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>e-Learning</h2>
+            <ul>
+                <li>📊 Dashboard</li>
+                <li>📚 My Courses</li>
+                <li class="active">📈 Progress</li>
+                <li>🏆 Achievements</li>
+                <li>⚙️ Settings</li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <header>
+                <h1>📈 Progress Tracker</h1>
+            </header>
+
+            <section class="progress-cards">
+                <div class="card">
+                    <h3>Course Progress</h3>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 75%;">75%</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Topic Mastery</h3>
+                    <canvas id="masteryChart"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Time Spent on Modules</h3>
+                    <canvas id="timeChart"></canvas>
+                </div>
+            </section>
+
+            <section class="progress-cards">
+                <div class="card">
+                    <h3>Quiz & Assignment Scores</h3>
+                    <canvas id="scoreChart"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Learning Streak</h3>
+                    <p>🔥 You’ve studied 5 days in a row!</p>
+                </div>
+                <div class="card">
+                    <h3>Recommendations</h3>
+                    <p>📌 Focus more on "Python".</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Topic Mastery Chart
+            new Chart(document.getElementById("masteryChart"), {
+                type: "doughnut",
+                data: {
+                    labels: ["HTML", "CSS", "JavaScript", "Python"],
+                    datasets: [{
+                        data: [80, 70, 60, 50],
+                        backgroundColor: ["#4A90E2", "#50C878", "#FFBB33", "#FF5733"]
+                    }]
+                }
+            });
+
+            // Time Spent on Modules Chart
+            new Chart(document.getElementById("timeChart"), {
+                type: "bar",
+                data: {
+                    labels: ["Module 1", "Module 2", "Module 3", "Module 4"],
+                    datasets: [{
+                        label: "Hours Spent",
+                        data: [5, 8, 3, 6],
+                        backgroundColor: "#4A90E2"
+                    }]
+                }
+            });
+
+            // Quiz & Assignment Scores Chart
+            new Chart(document.getElementById("scoreChart"), {
+                type: "line",
+                data: {
+                    labels: ["Quiz 1", "Quiz 2", "Quiz 3", "Quiz 4"],
+                    datasets: [{
+                        label: "Score (%)",
+                        data: [80, 85, 78, 90],
+                        borderColor: "#FF5733",
+                        fill: false
+                    }]
+                }
+            });
+        });
+    </script>
+</body>
+</html>

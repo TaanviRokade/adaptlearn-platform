@@ -1,0 +1,41 @@
+<!-- quiz_setup.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Setup</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='quiz_setup.css') }}">
+</head>
+
+<body>
+  <div class="quiz-heading">
+    <h1 class="quiz-title">Create a New Quiz</h1>
+  </div>
+  <div class="quiz-setup">
+    <form id="quizSetupForm">
+      <div class="form-group">
+        <label for="quizName">Quiz Name</label>
+        <input type="text" id="quizName" name="quizName" placeholder="Enter Quiz name" required>
+      </div>
+      <div class="form-group">
+        <label for="quizDate">Quiz Availability</label>
+        <input type="datetime-local" id="quizDate" name="quizDate" required>
+        <label for="questionLimit">Number of Questions</label>
+        <div class="custom-dropdown">
+          <select id="questionLimit" name="questionLimit" required>
+            <option value="10">10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+            <option value="25">25</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit">Continue</button>
+    </form>
+  </div>
+  <script src="{{ url_for('static', filename='quiz_setup.js') }}"></script>
+</body>
+
+</html>

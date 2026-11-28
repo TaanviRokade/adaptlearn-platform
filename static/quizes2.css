@@ -1,0 +1,107 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+.add-quiz-button {
+    width: 100%; 
+    margin-top: 20px; 
+    margin-bottom: 20px; 
+}
+
+.add-quiz-link {
+    background-color: #37306B;
+    color: white;
+    padding: 10px 15px; /* Increase padding for a larger button */
+    text-decoration: none;
+    font-size: 16px; /* Larger font size for better readability */ /* Make text bold */
+    transition: background-color 0.3s, transform 0.3s; /* Smooth transition effects */
+    display: inline-block; /* To ensure proper width */
+    text-align: center; /* Center text */
+    width: auto; /* Let the width adjust based on content */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add subtle shadow for depth */
+}
+
+/* Hover Effect for Add Quiz Button */
+.add-quiz-link:hover {
+    background-color: #5f5990;
+    transform: translateY(-3px); /* Slight hover effect to lift the button */
+}
+
+/* Focus Effect for Add Quiz Button */
+.add-quiz-link:focus {
+    outline: none; /* Remove default focus outline */
+    box-shadow: 0 0 0 3px #312e47; /* Add custom focus effect */
+}
+header {
+    background-color: #37306B;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+header nav ul li {
+    display: inline;
+    margin: 0 10px;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+.active {
+    font-weight: bold;
+}
+
+main {
+    margin: 20px;
+}
+
+.add-quiz, .existing-quizzes {
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: #37306B;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 1px;
+}
+
+button:hover {
+    background-color: #2c2560;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table, th, td {
+    border: 1.5px solid #333;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #f1f1f1;
+}
+
+footer {
+    text-align: center;
+    padding: 10px 0;
+    background-color: #37306B;
+    color: white;
+}

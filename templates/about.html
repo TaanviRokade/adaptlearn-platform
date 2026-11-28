@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AI Personalized E-Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e5e3ee;
+        }
+        .hero {
+            background: linear-gradient(to right,  #37306B,  #3d3577);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .feature {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+        }
+        .feature img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            border-radius: 30px;
+        }
+        .feature:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .feature img {
+            flex: 1;
+            max-width: 500px;  /* Increase image size */
+            height: auto;       /* Keep aspect ratio */
+        }
+        .feature-text {
+            flex: 2;  /* Give more space to text but keep balance */
+            padding: 10px 20px;
+        }
+
+        .cta {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .cta a {
+            display: inline-block;
+            padding: 12px 25px;
+            background:  #37306B;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .cta a:hover {
+            background:  #37306B;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>Welcome to AI-Powered E-Learning</h1>
+        <p>Personalized education tailored just for you</p>
+    </div>
+
+    <div class="container">
+        <h2>Why Choose Us?</h2>
+
+        <div class="feature">
+            <img src="{{ url_for('static', filename='about1.jpg') }}" alt="AI Icon">
+            <div class="feature-text">
+                <h3>AI-Powered Course Recommendations</h3>
+                <p>Our AI engine suggests the best courses for you based on your learning history, skills, and interests.<br> Get tailor-made 
+                    course suggestions based on your interests, learning speed, and past performance.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <img src="{{ url_for('static', filename='about2.jpg') }}" alt="Learning Path Icon">
+            <div class="feature-text">
+                <h3>Personalized Learning Paths</h3>
+                <p>Get a custom learning experience with AI-driven adjustments to match your strengths and weaknesses.
+                    <br>Your journey, your way! Follow a dynamic learning path that adapts to your strengths and areas of improvement.
+                </p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <img src="{{ url_for('static', filename='about3.png') }}" alt="Quiz Icon">
+            <div class="feature-text">
+                <h3>Smart Adaptive Quizzes</h3>
+                <p>Quizzes adapt dynamically based on your performance, ensuring the right level of challenge.
+                    <br>Challenge yourself with AI-driven quizzes that adjust difficulty based on your performance, keeping learning both fun and effective.
+                </p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <img src="{{ url_for('static', filename='about4.jpg') }}" alt="Analytics Icon">
+            <div class="feature-text">
+                <h3>Performance Analytics & Insights</h3>
+                <p>Track your progress, analyze weak areas, and get personalized recommendations for improvement.
+                    <br>Track your progress with real-time data, detailed reports, and AI-powered insights to maximize your learning potential.
+                </p>
+            </div>
+        </div>
+
+        
+    </div>
+
+</body>
+</html>

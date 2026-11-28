@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interface</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            color: #343a40;
+        }
+
+        .quiz-container {
+            margin: 30px auto;
+            max-width: 700px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-header {
+            background-color: #37306B;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .quiz-header h2 {
+            margin: 0;
+        }
+
+        .quiz-header-underline {
+            width: 50px;
+            height: 4px;
+            background-color: #37306B;
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            margin-top: 10px;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            background-color: #e9ecef;
+            cursor: pointer;
+        }
+
+        .options input[type="radio"] {
+            display: none;
+        }
+
+        .options input[type="radio"]:checked+label {
+            background-color: #d1e7dd;
+            border-color: #a6d5c0;
+        }
+
+        .submit-btn {
+            display: block;
+            margin: 20px auto;
+            background-color: #37306B;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #5548cc;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h2>Quiz</h2>
+        </div>
+        <form id="quizForm">
+            <input type="hidden" id="student_id" value="{{ session['student_id'] }}">
+
+            {% if questions %}
+            {% for question in questions %}
+            <div class="question-block mb-4">
+                <h4 class="question-title">{{ loop.index }}. {{ question.question_text }}</h4>
+
+                {% if question.question_type == 'multipleChoice' %}
+                <div class="options">
+                    {% for option in question.options %}
+                    <input type="radio" id="q{{ question.question_id }}-{{ option.option_id }}"
+                        name="q{{ question.question_id }}" value="{{ option.option_id }}" class="answer"
+                        data-question-id="{{ question.question_id }}">
+                    <label for="q{{ question.question_id }}-{{ option.option_id }}">{{ option.option_text }}</label>
+                    {% endfor %}
+                </div>
+
+                {% elif question.question_type == 'trueFalse' %}
+                <div class="options">
+                    <input type="radio" id="q{{ question.question_id }}-true" name="q{{ question.question_id }}"
+                        value="True" class="answer" data-question-id="{{ question.question_id }}">
+                    <label for="q{{ question.question_id }}-true">True</label>
+
+                    <input type="radio" id="q{{ question.question_id }}-false" name="q{{ question.question_id }}"
+                        value="False" class="answer" data-question-id="{{ question.question_id }}">
+                    <label for="q{{ question.question_id }}-false">False</label>
+                </div>
+
+                {% elif question.question_type == 'shortAnswer' %}
+                <div class="mt-3">
+                    <input type="text" class="form-control answer" name="q{{ question.question_id }}"
+                        placeholder="Type your answer here" data-question-id="{{ question.question_id }}">
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="submit-btn">Submit</button>
+            {% else %}
+            <p>No questions available.</p>
+            {% endif %}
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const quizForm = document.querySelector("#quiz-form");
+            const quiz_id = document.querySelector('input[name="quiz_id"]').value;
+
+            quizForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                const jsonData = {
+                    quiz_id: quiz_id,
+                    answers: []
+                };
+                const formData = new FormData(quizForm);
+
+                for (const [name, value] of formData.entries()) {
+                    if (name !== "quiz_id") {
+                        const question_id = name.replace('q', '');
+                        jsonData.answers.push({
+                            question_id: parseInt(question_id),
+                            submitted_answer: value
+                        });
+                    }
+                }
+
+
+                fetch("/submit_quiz", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(jsonData)
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert(data.message || "Quiz submitted successfully!");
+                    })
+
+                    .catch(error => {
+                        console.error("Error:", error);
+                        alert("Submission failed: " + error.message);
+                    });
+            });
+
+        });
+    </script>
+</body>
+
+</html>

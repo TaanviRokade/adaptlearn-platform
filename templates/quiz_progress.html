@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attempted Quizzes</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #37306B;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .quiz-heading {
+            background-color: #37306B;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .quiz-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #66347F;
+            color: white;
+            font-size: 16px;
+        }
+
+        td {
+            background-color: #F9F9F9;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #37306B;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #4A3A8A;
+        }
+
+        .btn-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .pagination {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .pagination button {
+            padding: 10px 15px;
+            margin: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Attempted Quizzes</h2>
+        <div class="btn-container">
+            <button onclick="viewOverallPerformance()">Overall Performance</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Quiz Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="quizTableBody">
+
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            <button id="prevPage" onclick="changePage(-1)">Previous</button>
+            <span id="pageInfo"></span>
+            <button id="nextPage" onclick="changePage(1)">Next</button>
+        </div>
+    </div>
+
+    <script>
+        let quizzes = [];
+        let currentPage = 1;
+        const quizzesPerPage = 10;
+
+        $(document).ready(function() {
+            fetchAttemptedQuizzes();
+        });
+
+        function fetchAttemptedQuizzes() {
+            fetch("/get_attempted_quizzes")
+                .then(response => response.json())
+                .then(data => {
+                    quizzes = data;
+                    currentPage = 1;
+                    renderTable();
+                })
+                .catch(error => console.error("Error fetching quizzes:", error));
+        }
+
+        function renderTable() {
+            let tableBody = $("#quizTableBody");
+            tableBody.empty();
+
+            if (quizzes.length === 0) {
+                return; // No message, just keep table empty
+            }
+
+            let start = (currentPage - 1) * quizzesPerPage;
+            let end = start + quizzesPerPage;
+            let paginatedQuizzes = quizzes.slice(start, end);
+
+            paginatedQuizzes.forEach(quiz => {
+                tableBody.append(`
+                    <tr>
+                        <td>${quiz.quiz_name}</td>
+                        <td><button onclick="viewProgress(${quiz.quiz_id})">View Results</button></td>
+                    </tr>
+                `);
+            });
+
+            updatePagination();
+        }
+
+        function updatePagination() {
+            let totalPages = Math.ceil(quizzes.length / quizzesPerPage);
+            $("#pageInfo").text(`Page ${currentPage} of ${totalPages}`);
+            $("#prevPage").prop("disabled", currentPage === 1);
+            $("#nextPage").prop("disabled", currentPage === totalPages);
+        }
+
+        function changePage(direction) {
+            let totalPages = Math.ceil(quizzes.length / quizzesPerPage);
+            if ((direction === -1 && currentPage > 1) || (direction === 1 && currentPage < totalPages)) {
+                currentPage += direction;
+                renderTable();
+            }
+        }
+
+        function viewProgress(quiz_id) {
+            window.location.href = `/progress1?quiz_id=${quiz_id}`;
+        }
+
+        function viewOverallPerformance() {
+            window.location.href = "/overall_performance";
+        }
+    </script>
+</body>
+</html>

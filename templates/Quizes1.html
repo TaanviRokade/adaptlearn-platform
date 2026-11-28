@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='quizes2.css') }}">
+    <script src="{{ url_for('static', filename='quizes2.js') }}"></script>
+</head>
+<body>
+    <header>
+        <h1>Quiz Management</h1>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                <li><a href="/courses" class="active">Courses</a></li>
+                <li><a href="/quizzes" class="active">Quizzes</a></li>
+                <li><a href="/reports">Reports</a></li>
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="add-quiz">
+            <h2>Add New Quiz</h2>
+            <div class="add-quiz-button">
+                <a href="{{ url_for('add_quizzes_page') }}" class="add-quiz-link">Add Quiz</a>
+            </div>
+        </section>
+        <section class="existing-quizzes">
+            <h2>Existing Quizzes</h2>
+            <input type="text" id="searchQuiz" placeholder="Search Quizzes..." onkeyup="searchQuizzes()"><br>
+            <table id="quizTable">
+                <thead>
+                    <tr>
+                        <th>Quiz Title</th>
+                        <th>Questions</th>
+                        <th>Total Marks</th>
+                        <th>Deadline</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Dynamic quiz data will be inserted here -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <script>
+        function fetchQuizData() {
+            fetch('/dashboard/quizzes/fetch_all_quizzes')
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    const tableBody = document.querySelector("#quizTable tbody");
+                    tableBody.innerHTML = '';
+                    data.quizzes.forEach(quiz => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${quiz.quiz_name}</td>
+                            <td>${quiz.question_limit}</td>
+                            <td>${quiz.total_marks || 'Not available'}</td>
+                            <td>${quiz.quiz_date}</td>
+                            <td>
+                                <button onclick="editQuiz(${quiz.quiz_id})">Edit</button>
+                                <button onclick="deleteQuiz(${quiz.quiz_id})">Delete</button>
+                                <button onclick="viewResults(${quiz.quiz_id})">View Results</button>
+                            </td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                } else {
+                    console.error('Error fetching quizzes:', data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching quiz data:', error);
+            });
+        }
+
+        function editQuiz(quiz_id) {
+            window.location.href = `/dashboard/quizzes/edit/${quiz_id}`;
+        }
+
+        function viewResults(quiz_id) {
+            window.location.href = `/dashboard/quizzes/view/${quiz_id}`;
+        }
+
+        function deleteQuiz(quizId) {
+            const confirmation = confirm("Are you sure you want to delete this quiz and all its data?");
+            if (confirmation) {
+                fetch(`/dashboard/quizzes/delete-quiz/${quizId}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message === "Quiz and related data deleted successfully") {
+                        alert("Quiz and related data deleted successfully.");
+                        location.reload();
+                    } else {
+                        alert("Error deleting quiz: " + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                    alert("An error occurred while deleting the quiz.");
+                });
+            }
+        }
+
+        function searchQuizzes() {
+            const query = document.getElementById("searchQuiz").value.toLowerCase();
+            const rows = document.querySelectorAll("#quizTable tbody tr");
+            rows.forEach(row => {
+                const title = row.querySelector('td').textContent.toLowerCase();
+                row.style.display = title.includes(query) ? '' : 'none';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchQuizData);
+    </script>
+</body>
+</html>

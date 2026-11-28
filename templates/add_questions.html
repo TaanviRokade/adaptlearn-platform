@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Quiz</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='add_questions.css') }}">
+  
+</head>
+<body>
+
+  <div class="quiz-heading">
+      <h1 class="quiz-title">Add Questions to Quiz</h1>
+  </div>
+
+  <div class="admin-quiz-creation">
+    <form id="quizForm">
+      <div id="questions-container"></div>
+
+      <button type="button" id="addQuestionBtn">Add Question</button>
+      <button type="submit" id="saveQuizBtn">Save Quiz</button>
+    </form>
+  </div>
+
+  <script src="{{ url_for('static', filename='add_questions.js') }}"></script>
+</body>
+</html>

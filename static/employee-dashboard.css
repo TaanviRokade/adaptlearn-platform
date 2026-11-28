@@ -1,0 +1,333 @@
+/* Basic body styling */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #F4F4F9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar styling */
+.sidebar {
+    width: 250px;
+    background-color: #37306B;
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+}
+
+.sidebar h2 {
+    font-size: 1.5rem;
+    border-bottom: 2px solid white;
+    color: #fff;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    text-align: left;
+}
+
+.sidebar ul li {
+    margin: 15px 0;
+}
+
+.sidebar ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 10px;
+    display: block;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+    background-color: #544f7e;
+}
+
+/* Main content area */
+.main-content {
+    margin-left: 260px;
+    padding: 20px;
+    width: 100%;
+}
+
+/* Employee welcome message */
+.employee-welcome-message {
+    background-color: #37306B;
+    padding: 10px;
+    border-radius: 0px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 15px;
+}
+
+.employee-welcome-message h1 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* Dashboard sections */
+.dashboard-sections {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+}
+
+.section-box {
+    display: flex;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    width: 30%;
+}
+
+.section-icon {
+    background-color: #37306B;
+    width: 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #fff !important;
+}
+
+.section-content {
+    background-color: #fff;
+    width: 60%;
+    padding: 10px;
+    text-align: center;
+}
+
+.section-content h3 {
+    color: #37306B;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.section-content p {
+    color: #37306B;
+    font-size: 20px;
+}
+
+/* Important information */
+/* Announcement container */
+/* Remove the outer container styles */
+.important-info {
+    display: none; /* Remove or hide the old container */
+}
+
+/* Announcement container */
+/* Announcements Heading */
+.announcements-heading {
+    font-size: 1.5rem;
+    color: #37306B;
+    padding: 20px 20px 15px 20px;
+    text-align: left;
+    margin-bottom: 0; /* Remove margin to eliminate the gap */
+}
+
+/* Announcement Container */
+.announcement-container {
+    padding: 0 20px 20px; /* Remove top padding to align with heading */
+    background-color: #F4F4F9;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Individual Announcement Boxes */
+.announcement-box {
+    background-color: #fff;
+    border-left: 5px solid #37306B;
+    padding: 5px 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.announcement-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.announcement-box h3 {
+    margin-bottom: 8px;
+    color: #37306B;
+    font-size: 1.25rem;
+}
+
+.announcement-box p {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.announcement-box em {
+    color:#0d0737;
+    font-style: normal;
+}
+
+.add-button {
+    width: 100%; 
+    margin-top: 20px; 
+    margin-bottom: 20px; 
+}
+
+.add-link {
+    background-color: #37306B;
+    color: white;
+    padding: 10px 15px; /* Increase padding for a larger button */
+    text-decoration: none;
+    font-size: 16px; /* Larger font size for better readability */ /* Make text bold */
+    transition: background-color 0.3s, transform 0.3s; /* Smooth transition effects */
+    display: inline-block; /* To ensure proper width */
+    text-align: center; /* Center text */
+    width: auto; /* Let the width adjust based on content */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add subtle shadow for depth */
+}
+
+/* Hover Effect for Add Quiz Button */
+.add-link:hover {
+    background-color: #5f5990;
+    transform: translateY(-3px); /* Slight hover effect to lift the button */
+}
+
+/* Focus Effect for Add Quiz Button */
+.add-link:focus {
+    outline: none; /* Remove default focus outline */
+    box-shadow: 0 0 0 3px #312e47; /* Add custom focus effect */
+}
+
+
+
+/* Responsive styling */
+@media screen and (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .dashboard-sections {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .section-box {
+        width: 80%;
+        margin-bottom: 20px;
+    }
+}
+
+.course-module-heading {
+    font-size: 1.5rem;
+    color: #37306B;
+    padding: 10px 20px 15px 20px;
+    text-align: left;
+    margin-bottom: 0; /* Remove margin to eliminate the gap */
+    margin-top: 0; /* Remove margin to eliminate the gap */
+}
+
+/* course Container */
+.course-module-container {
+    padding: 0 20px 20px; /* Remove top padding to align with heading */
+    background-color: #F4F4F9;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.course-module-container p {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+/* Individual course Boxes */
+.course-module-box {
+    background-color: #fff;
+    border-left: 5px solid #37306B;
+    padding: 5px 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.course-module-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.course-module-box h3 {
+    margin-bottom: 8px;
+    color: #37306B;
+    font-size: 1.25rem;
+}
+
+.course-module-box p {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.course-module-box em {
+    color:#0d0737;
+    font-style: normal;
+}
+
+.course-module-box a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+.form-group {
+    margin-bottom: 15px;
+    margin-right: 20px;
+}
+
+.form-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+    
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s ease-in-out;
+    margin-right: 20px;
+}
+
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+
+    <title>ELearning</title>
+  </head>
+  <body>
+    <nav>
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="#">E<span>Learning</span>.</a>
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <span><i class="ri-menu-line"></i></span>
+        </div>
+      </div>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <div class="nav__btns">
+        <!-- Sign Up Dropdown -->
+        <div class="dropdown">
+            <button class="btn sign__up dropdown-toggle">Sign Up</button>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="/register-student">Student</a>
+                <a class="dropdown-item" href="/register-employee">Employee</a>
+                
+            </div>
+        </div>
+    
+      
+        <a href="/login" class="btn sign__in">Sign In</a>  <!-- No dropdown -->
+      
+      
+    </div>
+    
+    </nav>
+    <header class="header__container">
+      <div class="header__image">
+        <div class="header__image__card header__image__card-1">
+          <span><i class="ri-key-line"></i></span>
+          Personalized Courses
+        </div>
+        <div class="header__image__card header__image__card-2">
+          <span><i class="ri-passport-line"></i></span>
+          Progress Tracking
+        </div>
+        <div class="header__image__card header__image__card-3">
+          <span><i class="ri-map-2-line"></i></span>
+          Resource Library
+        </div>
+        <div class="header__image__card header__image__card-4">
+          <span><i class="ri-guide-line"></i></span>
+          Certificates
+        </div>
+        <img src="{{ url_for('static', filename='home1.jpg') }}" alt="header" />
+      </div>
+      <div class="header__content">
+        <h1>LET'S GO!<br />THE <span>NEXT BIG </span>ACHIVEMENT IS WAITING FOR YOU</h1>
+        <p>
+            Embark on Your Personalized Learning Journey Today and Unlock Boundless Knowledge, 
+            Tailored Experiences, and a Future Full of Infinite Possibilities.
+        </p>
+    </p>
+    <form action="/know-more">
+        
+        <button type="submit">Get To Know More </button>
+      </form>
+      
+       
+        
+      </div>
+    </header>
+    <script src="https://unpkg.com/scrollreveal"></script>
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+
+  </body>
+</html>

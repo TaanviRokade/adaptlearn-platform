@@ -1,0 +1,205 @@
+body {
+    font-family: 'Arial', sans-serif;
+    color: #555;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; 
+}
+
+.quiz-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 700px;
+    width: 100%;
+    text-align: left;
+    border: 1px solid #dcdcdc;
+    overflow-y: auto;
+}
+
+.quiz-heading {
+    width: 100%;
+    background-color:#37306B ;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.quiz-title {
+    font-size: 36px;
+    margin: 0;
+}
+
+.progress-bar {
+    height: 10px;
+    background-color: #dcdcdc;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%; /* Initial width is 0 */
+    background-color: #37306B;
+}
+
+.question-container {
+    margin-bottom: 20px;
+}
+
+.question-text {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #37306B;
+}
+
+.options {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.option-box {
+    width: 40px;
+    height: 40px;
+    background-color: #e8eaf6;
+    border: 1px solid #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    color: #555;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.option-box:hover {
+    background-color: #d1c4e9;
+    color: #000;
+}
+
+.option-text {
+    flex: 1;
+    padding: 10px;
+    background-color: #f9f9f9;
+    transition: background-color 0.3s, color 0.3s;
+    color: #000 !important;
+    border: none; /* Remove border */
+}
+
+.option-text:hover {
+    background-color: #d1c4e9 !important;
+    color: #000;
+    border: none; /* Remove border on hover */
+}
+
+.answered-container {
+    text-align: right;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.button-container {
+    display: block; /* Ensure the container behaves like a block element */
+    width: 100%; /* Ensure the container takes up full width */
+    text-align: center;
+}
+
+.submit-btn {
+    background-color: #37306B;
+    color: #fff;
+    padding: 12px 30px; /* Increase padding for a wider button */
+    border: none;
+    border-radius: 8px; /* Slightly rounded corners for a cleaner look */
+    cursor: pointer;
+    font-size: 18px; /* Larger font size for better readability */
+    transition: background-color 0.3s;
+    width: 100%; /* Ensure the button takes the full width of the container */
+    max-width: none; /* Remove max-width to allow full width */
+    margin-top: 20px; /* Add some space above the button */
+}
+
+.submit-btn:hover {
+    background-color: #37306B;
+}
+.input-blank {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #dcdcdc;
+    background-color: #fff;
+    font-size: 16px;
+    color: #333;
+    transition: all 0.3s ease-in-out;
+    box-sizing: border-box;
+}
+
+.input-blank:focus {
+    border-color: #37306B;
+    background-color: #ffffff;
+    outline: none;
+}
+
+/* New Styles for Radio Button */
+input[type="radio"] {
+    display: none;
+}
+
+input[type="radio"]:checked + label {
+    /* background-color: #d1c4e9; */
+    color: #fff;
+}
+
+input[type="radio"]:checked + label .option-text {
+    background-color: #d1c4e9;
+    color: #fff;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px;
+    width: 100%; /* Ensure the label takes up the full width */
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+label:hover {
+    background-color: #d1c4e9;
+    color: #000;
+}
+
+.quiz-container {
+    counter-reset: question-number; /* Initialize the counter */
+}
+
+/* Add numbers to question text */
+.question-text::before {
+    content:counter(question-number) ". "; /* Display Q1, Q2, etc. */
+    counter-increment: question-number; /* Increment the counter for each question */
+    font-weight: bold;
+    color: #37306B; /* Color for the question number */
+    margin-right: 10px; /* Space between the number and the text */
+}

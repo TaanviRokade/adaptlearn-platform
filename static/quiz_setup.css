@@ -1,0 +1,142 @@
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #F4F4F9;
+  margin: 0;
+  padding: 0;
+}
+.quiz-heading {
+  width: 100%;
+  background-color: #37306B;
+  color: #fff !important;
+  padding: 20px 0;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.quiz-title {
+  font-size: 36px;
+  color: #fff !important;
+  margin: 0;
+}
+
+.quiz-setup {
+  width: 70%;
+  margin: 40px auto;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #37306B; /* Heading color */
+  margin-bottom: 30px;
+  font-size: 2.5rem; /* Larger font size */
+  font-weight: bold;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  font-size: 18px;
+  color: #37306B; /* Label color */
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+input[type="text"], input[type="datetime-local"] {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  border-radius: 4px;
+  background-color: #e8eaf6;
+  border: 1px solid #ccc;
+  margin-top: 6px;
+  box-sizing: border-box;
+}
+
+input[type="datetime-local"]{
+  margin-bottom: 8px;
+}
+
+input[type="text"]:focus, input[type="datetime-local"]:focus {
+  border-color: #37306B; /* Focus color */
+  background-color: #e8eaf6;
+}
+
+button {
+  background-color: #37306B; /* Button background color */
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-top: 10px;
+  display: block;
+  width: 100%;
+}
+
+button:hover {
+  background-color: #37306B; /* Hover color */
+}
+
+button:focus {
+  outline: none;
+}
+
+@media (max-width: 768px) {
+  .quiz-setup {
+    width: 90%;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+}
+
+.custom-dropdown {
+  margin-top: 5px;
+  position: relative;
+  width: 100%;
+}
+
+.custom-dropdown select {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  border-radius: 4px;
+  background-color: #e8eaf6;
+  border: 1px solid #ccc;
+  margin-top: 6px;
+  box-sizing: border-box;
+  appearance: none; /* Hide default dropdown arrow */
+  cursor: pointer;
+}
+
+.custom-dropdown::after {
+  content: "\25BC"; /* Unicode for downward arrow */
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  color: #37306B;
+  font-size: 18px;
+  pointer-events: none;
+}
+
+.custom-dropdown select:focus {
+  border-color: #37306B;
+  background-color: #d1d3f0;
+  outline: none;
+}
+
+@media (max-width: 768px) {
+  .custom-dropdown {
+    width: 100%;
+  }
+}

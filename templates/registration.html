@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='registration.css') }}">
+    <title>Student Registration</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Left side: Form -->
+        <div class="left">
+            <div class="register">
+                <h1>Student Registration Form</h1>
+                <form action="/submit" method="post" onsubmit="return validatePasswords()">
+                    <div class="form-columns">
+                        <!-- Left Column -->
+                        <div class="form-column form-left">
+                            <div class="form-group">
+                                <label for="fullname">Full Name:</label>
+                                <input type="text" id="fullname" name="fullname" placeholder="Enter your name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">Password:</label>
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    placeholder="Enter your password" 
+                                    required 
+                                    pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}" 
+                                    title="Password must be at least 8 characters long, contain an uppercase letter, a lowercase letter, a number, and a special character."
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mobile">Mobile No:</label>
+                                <input type="tel" id="mobile" name="mobile" placeholder="Enter your number" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gender">Gender:</label>
+                                <div class="radio-group">
+                                    <label for="male">
+                                        <input type="radio" id="male" name="gender" value="male" required> Male
+                                    </label>
+                                    <label for="female">
+                                        <input type="radio" id="female" name="gender" value="female" required> Female
+                                    </label>
+                                    <label for="other">
+                                        <input type="radio" id="other" name="gender" value="other" required> Other
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Column -->
+                        <div class="form-column p-10">
+                            <div class="form-group">
+                                <label for="email">Email:</label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirm_password">Confirm Password:</label>
+                                <input 
+                                    type="password" 
+                                    id="confirm_password" 
+                                    name="confirm_password" 
+                                    placeholder="Confirm your password" 
+                                    required
+                                >
+                                <!-- Password error message -->
+                                <p id="password-error" style="color:red; font-size:0.9em;"></p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dob">Date of Birth:</label>
+                                <input type="date" id="dob" name="dob" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="role">Interest of learning:</label>
+                                <select id="role" name="role" required>
+                                    <option value="">--select--</option>
+                                    <option value="programming">Programming</option>
+                                    <option value="design">Design</option>
+                                    <option value="marketing">Marketing</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="form-group">
+                        <button type="submit">Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Right side: Background image -->
+        <div class="right">
+            <img src="{{ url_for('static', filename='web.png') }}" alt="Background Image">
+        </div>
+    </div>
+
+    <!-- JavaScript for Password Validation -->
+    <script>
+    function validatePasswords() {
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm_password').value;
+        const errorElement = document.getElementById('password-error');
+
+        if (password !== confirmPassword) {
+            errorElement.textContent = 'Passwords do not match!';
+            return false; // Prevent form submission
+        } else {
+            errorElement.textContent = ''; // Clear error if passwords match
+            return true;
+        }
+    }
+    </script>
+
+</body>
+</html>
